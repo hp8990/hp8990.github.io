@@ -17,7 +17,7 @@ Before data science, I spent six years running servers, networks and phone syste
 - **Infrastructure fluency.** Years of Linux, Windows Server, networking and databases mean I can deploy on Azure, AWS or on-premise without handing off the hard parts.
 - **Bilingual.** French native, English fluent (C1).
 
-**Certifications:** AWS Certified AI Practitioner; Microsoft Certified: Azure Data Scientist Associate, Power BI Data Analyst Associate, Azure Fundamentals, Azure AI Fundamentals.
+**Certifications:** AWS Certified Generative AI Developer – Professional, AWS Certified AI Practitioner; Microsoft Certified: Azure Data Scientist Associate, Power BI Data Analyst Associate, Azure Fundamentals, Azure AI Fundamentals.
 
 **Find me:** [contact@hantzthermoris.com](mailto:contact@hantzthermoris.com) | [LinkedIn](https://www.linkedin.com/in/hantz-peter-b-thermoris/) | [Articles on DEV](https://dev.to/hantz_peterthermoris_f64) | CV in [English](https://hantzthermoris.com/docs/Hantz-Peter-Thermoris-CV-EN.pdf) or [French](https://hantzthermoris.com/docs/Hantz-Peter-Thermoris-CV-FR.pdf)
 
@@ -41,7 +41,7 @@ Avant la data science, j'ai passé six ans à administrer des serveurs, des rés
 - **Une maîtrise de l'infrastructure.** Des années de Linux, Windows Server, réseaux et bases de données me permettent de déployer sur Azure, AWS ou on-premise sans déléguer les parties difficiles.
 - **Bilingue.** Français langue maternelle, anglais courant (C1).
 
-**Certifications :** AWS Certified AI Practitioner ; Microsoft Certified : Azure Data Scientist Associate, Power BI Data Analyst Associate, Azure Fundamentals, Azure AI Fundamentals.
+**Certifications :** AWS Certified Generative AI Developer – Professional, AWS Certified AI Practitioner ; Microsoft Certified : Azure Data Scientist Associate, Power BI Data Analyst Associate, Azure Fundamentals, Azure AI Fundamentals.
 
 **Me retrouver :** [contact@hantzthermoris.com](mailto:contact@hantzthermoris.com) | [LinkedIn](https://www.linkedin.com/in/hantz-peter-b-thermoris/) | [Articles sur DEV](https://dev.to/hantz_peterthermoris_f64) | CV en [français](https://hantzthermoris.com/docs/Hantz-Peter-Thermoris-CV-FR.pdf) ou en [anglais](https://hantzthermoris.com/docs/Hantz-Peter-Thermoris-CV-EN.pdf)
 
