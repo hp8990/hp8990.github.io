@@ -5,7 +5,15 @@ description: "Build verified, exam-style practice question sets (from user sourc
 
 # Exam practice set builder
 
-Produces a certification practice set that is **correct, truthful and aligned with the current exam**, delivered as an interactive artifact in the same style as the reference practice pages. Accuracy outranks speed: every answer is checked by independent agents with separate contexts, and every product or technical fact is tied to an official source that was actually retrieved.
+Produces a certification practice set that is **correct, truthful and aligned with the current exam**, delivered as an interactive artifact in the same style as the reference practice pages. Accuracy outranks speed: every answer is checked by independent agents with separate contexts, and every product or technical fact is tied to an official source from the exam vendor that was actually retrieved.
+
+## Source policy (applies to every phase and every agent)
+- **Allowed:** the exam vendor's own pages only: official docs, the official exam guide and its sample questions, the vendor's official courses/academy, vendor engineering posts, and official specifications the vendor created or that the exam guide names as in scope (e.g. the MCP specification for an Anthropic exam).
+- **Not allowed as a citation or as support for a key:** other companies' docs (even official ones, e.g. a cloud provider's page about the vendor's models), third-party study sites, blogs, forums, dumps, leaked or recalled exam questions, and third-party practice tests. Never base a question on real exam items or pretest content.
+- If a fact can only be found outside the vendor's sources, do not use it. Rewrite or drop the item, and list the gap in the report.
+- Exception: in source mode and conversion mode, the user's own supplied material is allowed as the item's origin. Verify its facts against vendor sources anyway.
+- Pass this policy word for word to every writer, solver, verifier, reviewer, corrector and grader. Reviewers and the grader flag any non-vendor URL as a high-severity finding.
+- At build time, run a domain check: every cited URL must belong to an allowed domain listed in `blueprint.md`. Ship only sources that some item actually cites.
 
 ## When to use
 - "Make practice questions for <exam>" (research mode).
@@ -28,12 +36,13 @@ Create a task list with the phases below.
 
 ## Phase 1 — Current exam blueprint (always, every mode)
 - Search for the **official** exam guide and any update notice; check dates. Look for version changes (item count, scored vs unscored items, weights, new or removed task statements, question types). Vendors often publish updates weeks before they take effect: prepare for the version that applies on the user's exam date and say which one you used.
-- Prefer the vendor's own pages and PDFs. Third-party study sites are secondary and must not be the only support for any fact. If the guide sits behind a login, ask the user to attach it.
+- Use the vendor's own pages and PDFs only (see Source policy). If the guide sits behind a login, ask the user to attach it.
+- Record the allowed source domains for this exam in `blueprint.md`.
 - Record in `blueprint.md`: format, timing, passing score, domains + weights, every task statement (number them in guide order if the guide doesn't), named frameworks, official sample questions, recommended resources.
 
 ## Phase 2 — Source material
 - Source mode: extract every source to text in the working directory (PDF → pdftotext / pdf-reading skill; images → read them; websites → WebFetch). Note what each source covers against the blueprint.
-- Research mode: build a source catalogue of official docs, courses and vendor engineering posts per task statement (WebSearch/WebFetch; vendor MCP connectors such as a docs or academy connector if available). Keep `src.py`/`src.json` as `key → (title, url)` and include only URLs actually retrieved.
+- Research mode: build a source catalogue of the vendor's official docs, courses and engineering posts per task statement, restricted to the allowed domains (WebSearch/WebFetch; vendor MCP connectors such as a docs or academy connector if available). Keep `src.py`/`src.json` as `key → (title, url)` and include only URLs actually retrieved.
 - Conversion mode: parse the set into structured JSON (stem, options or rows/categories, type, number to select, author's key, author's rationale). Strip headers, footers, ads and promotional text. Mark any options that had to be reconstructed. Credit the author prominently; never present their questions as yours or as official content.
 - Copyright: write original questions from sources; do not copy passages. Conversion of a set the user supplies is for their study use; keep author credit and note that sharing beyond that is the user's call.
 
@@ -41,7 +50,7 @@ Create a task list with the phases below.
 Spawn **item-writer agents per domain** (fresh context each), giving them `blueprint.md`, the relevant sources, the target count per task statement and these rules:
 - Scenario-based stems that test judgement against a stated constraint (cost ceiling, SLA, compliance, least privilege…), matching the style of official sample questions.
 - Exactly one best answer (or exactly N for multi-select, stated in the stem). Distractors are plausible, parallel in length and style, and each wrong for a specific, explainable reason. No "all/none of the above", no absolutes that give the answer away, no trick wording.
-- Every product or technical fact used must come from a retrieved source; record the source key per claim.
+- Every product or technical fact used must come from a retrieved vendor source on an allowed domain. Record the source key per claim. Do not add other companies' pages as a second confirmation.
 - Tag each item with its task statement and a relevance flag (D direct / R related / L legacy topic).
 - Cover every task statement, weighting by the blueprint; flag gaps you can't cover from sources.
 Output items as JSON in the same schema as conversion mode.
@@ -55,7 +64,7 @@ Use the Agent tool with general-purpose agents; each starts cold and sees only w
 5. **Reviewers (2 agents, split the set)**: check factual accuracy against live docs, letter/row alignment of wrong-option reasons, whether each cited source actually supports its claim, task tags, diagrams. They write findings JSON (n, field, issue, fix, severity, evidence).
 6. **Corrector (fresh agent)**: applies all high/medium and evidence-based low findings; must not change answers; keeps a corrections log; rebuilds and re-runs tests.
 7. **Independent grader (fresh agent)**: re-solves a random sample (fixed seed) plus the riskiest items before reading the key, runs programmatic integrity checks on the whole set, audits sources, credit and functionality, and grades A–F. Fix every defect it reports, then re-test.
-Acceptance bar: every key confirmed by unanimous blind agreement or by the verifier; zero unresolved high/medium findings; every product fact traceable to an official URL.
+Acceptance bar: every key confirmed by unanimous blind agreement or by the verifier; zero unresolved high/medium findings; every product fact traceable to an official vendor URL on an allowed domain; zero non-vendor citations.
 
 ## Artifact specification (match the reference pages)
 Data (in `data.js`, loaded by `<script src="data.js">`; keep index.html small):
@@ -72,7 +81,7 @@ Features:
 - Footer note stating: who wrote the questions, how the key was verified, which exam-guide version the tags follow, coverage gaps, and any reconstructed or flagged items.
 
 ## Phase 5 — Build, test, publish
-- Generate the HTML from data with a build script (reuse the reference CSS/JS). Validate programmatically: keys vs options, multi count, rows vs keys, wrong-reason coverage, every source key resolves, every task id exists, diagram format.
+- Generate the HTML from data with a build script (reuse the reference CSS/JS). Validate programmatically: keys vs options, multi count, rows vs keys, wrong-reason coverage, every source key resolves, every cited URL is on an allowed vendor domain, SRC contains only cited sources, every task id exists, diagram format.
 - Headless browser test (Playwright with the system Chrome): grade everything with the key → all correct; grade with wrong picks → all wrong; start the exam via the in-page dialog → correct count and domain split; check console errors (offline font load failures are expected); screenshot a graded question on desktop and at 390 px and look at them.
 - Before the first publish in a session, read the Artifact pages guide. Publish index.html + data.js as a new artifact (or republish the same slug with base_version for revisions). Offer a single-file HTML version (data inlined) for offline use.
 
