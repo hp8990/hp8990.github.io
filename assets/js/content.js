@@ -28,7 +28,7 @@ window.SITE = {
     }
   },
   // Shown next to CV links for accessibility. Update if you replace the PDF.
-  cvSize: { en: "74 KB", fr: "76 KB" }
+  cvSize: { en: "57 KB", fr: "59 KB" }
 };
 
 /*
