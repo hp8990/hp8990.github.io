@@ -326,7 +326,7 @@ button.btn-solid { border: 0; }
 .plain li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .plain.small li { font-size: 0.9375rem; }
 .plain li.has-badge { align-items: center; }
-.plain .badge { flex: none; width: 48px; height: 48px; }
+.plain .badge { flex: none; width: 48px; height: 48px; object-fit: contain; }
 .lvl { color: var(--slate); font-size: 0.875rem; white-space: nowrap; }
 
 /* ---------- Contact ---------- */
