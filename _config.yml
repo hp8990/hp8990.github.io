@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) settings.
+# Folders listed here stay in the repository but are not published on hantzthermoris.com.
+exclude:
+  - claude-capabilities
